@@ -1,0 +1,55 @@
+{
+  "jogo": "Fascinados",
+  "versao": 1,
+  "pontosPorCarta": 10,
+  "categorias": {
+    "biblica": { "nome": "Pergunta Bíblica", "cor": "#F5C542", "tipo": "votacao", "tempoSegundos": 60 },
+    "jesus_crazy": { "nome": "Jesus Crazy", "cor": "#FF4D8D", "tipo": "validacao_host" },
+    "faustao": { "nome": "Faustão (Quem sabe faz ao vivo)", "cor": "#FF8A00", "tipo": "validacao_host" },
+    "low_profile": { "nome": "Missionário Low Profile", "cor": "#7A8BA8", "tipo": "validacao_host" },
+    "influencer": { "nome": "Missionário Influencer", "cor": "#9B5CFF", "tipo": "validacao_host" }
+  },
+  "cartas": [
+    { "id": 1, "categoria": "biblica", "pergunta": "Qual rei assinou o decreto que levou Daniel à cova dos leões?", "alternativas": ["Nabucodonosor", "Belsazar", "Dario", "Ciro"], "correta": 2, "referencia": "Daniel 6:9" },
+    { "id": 2, "categoria": "biblica", "pergunta": "Quantos dias Jesus jejuou no deserto antes de ser tentado?", "alternativas": ["7", "21", "40", "50"], "correta": 2, "referencia": "Mateus 4:2" },
+    { "id": 3, "categoria": "biblica", "pergunta": "Qual discípulo andou sobre as águas em direção a Jesus?", "alternativas": ["João", "Pedro", "André", "Tiago"], "correta": 1, "referencia": "Mateus 14:29" },
+    { "id": 4, "categoria": "biblica", "pergunta": "Quem era o pai de João Batista?", "alternativas": ["José", "Simeão", "Zacarias", "Eli"], "correta": 2, "referencia": "Lucas 1:13" },
+    { "id": 5, "categoria": "biblica", "pergunta": "Para qual cidade Saulo estava indo quando teve o encontro com Jesus?", "alternativas": ["Jerusalém", "Antioquia", "Tarso", "Damasco"], "correta": 3, "referencia": "Atos 9:3" },
+    { "id": 6, "categoria": "biblica", "pergunta": "Qual foi o primeiro sinal de Jesus registrado no Evangelho de João?", "alternativas": ["Multiplicação dos pães", "Cura de um cego", "Água transformada em vinho", "Ressurreição de Lázaro"], "correta": 2, "referencia": "João 2:11" },
+    { "id": 7, "categoria": "biblica", "pergunta": "Quantos livros tem o Novo Testamento?", "alternativas": ["24", "27", "39", "66"], "correta": 1, "referencia": "Cânon do Novo Testamento" },
+    { "id": 8, "categoria": "biblica", "pergunta": "Quem foi escolhido para ocupar o lugar de Judas entre os doze?", "alternativas": ["Barnabé", "Silas", "Matias", "Estêvão"], "correta": 2, "referencia": "Atos 1:26" },
+    { "id": 9, "categoria": "biblica", "pergunta": "Qual mulher escondeu os espias de Israel em Jericó?", "alternativas": ["Rute", "Raabe", "Débora", "Ester"], "correta": 1, "referencia": "Josué 2:1-6" },
+    { "id": 10, "categoria": "biblica", "pergunta": "Quem é considerado o primeiro mártir da igreja?", "alternativas": ["Tiago", "Filipe", "Pedro", "Estêvão"], "correta": 3, "referencia": "Atos 7:59-60" },
+    { "id": 11, "categoria": "biblica", "pergunta": "Qual Salmo começa com \"O Senhor é o meu pastor\"?", "alternativas": ["Salmo 1", "Salmo 23", "Salmo 91", "Salmo 119"], "correta": 1, "referencia": "Salmo 23:1" },
+    { "id": 12, "categoria": "biblica", "pergunta": "Qual profeta foi levado ao céu num redemoinho?", "alternativas": ["Eliseu", "Enoque", "Elias", "Isaías"], "correta": 2, "referencia": "2 Reis 2:11" },
+    { "id": 13, "categoria": "biblica", "pergunta": "Quem Deus designou para falar ao povo no lugar de Moisés?", "alternativas": ["Josué", "Arão", "Calebe", "Hur"], "correta": 1, "referencia": "Êxodo 4:14-16" },
+
+    { "id": 14, "categoria": "jesus_crazy", "titulo": "Grito na porta", "missao": "Vá até a porta da igreja e grite bem alto: \"EU AMO JESUS!\" três vezes." },
+    { "id": 15, "categoria": "jesus_crazy", "titulo": "Louvor relâmpago", "missao": "Crie e cante agora um louvor improvisado (mínimo 4 versos) sobre um tema escolhido pelo time adversário." },
+    { "id": 16, "categoria": "jesus_crazy", "titulo": "Abraço profético", "missao": "Dê um abraço em 5 pessoas do time adversário e diga a cada uma: \"Deus tem um propósito pra você\"." },
+    { "id": 17, "categoria": "jesus_crazy", "titulo": "Narrador de Gênesis", "missao": "Narre a criação do mundo (Gênesis 1) como se fosse um locutor de futebol, em 1 minuto." },
+    { "id": 18, "categoria": "jesus_crazy", "titulo": "Desfile da fé", "missao": "Desfile pela sala como modelo enquanto seu time narra a \"armadura de Deus\" que você está vestindo (Efésios 6)." },
+    { "id": 19, "categoria": "jesus_crazy", "titulo": "Oração em pé na cadeira", "missao": "Suba numa cadeira (com segurança!) e faça uma oração de 30 segundos pela juventude da Shalon." },
+
+    { "id": 20, "categoria": "faustao", "titulo": "Refrão difícil", "missao": "Cante sem errar o refrão de um louvor escolhido pelo líder." },
+    { "id": 21, "categoria": "faustao", "titulo": "Pregação relâmpago", "missao": "Faça uma pregação de 1 minuto sobre um versículo sorteado pelo líder." },
+    { "id": 22, "categoria": "faustao", "titulo": "Coreografia ao vivo", "missao": "Monte e apresente uma coreografia de 30 segundos para um louvor animado. Seu time pode dançar junto." },
+    { "id": 23, "categoria": "faustao", "titulo": "Mímica bíblica", "missao": "Faça a mímica de uma história bíblica (o líder escolhe). Seu time tem 45 segundos para adivinhar." },
+    { "id": 24, "categoria": "faustao", "titulo": "Testemunho em 60s", "missao": "Conte em até 1 minuto um momento em que você viu Deus agir na sua vida." },
+    { "id": 25, "categoria": "faustao", "titulo": "Livros em sequência", "missao": "Recite os 5 primeiros e os 5 últimos livros da Bíblia em ordem, sem ajuda." },
+
+    { "id": 26, "categoria": "low_profile", "titulo": "Versículo nos stories", "missao": "Poste nos stories a foto de um versículo que marcou sua semana, sem mostrar o rosto." },
+    { "id": 27, "categoria": "low_profile", "titulo": "Encorajamento secreto", "missao": "Mande agora uma mensagem de encorajamento para alguém que está passando por um momento difícil. Mostre ao líder que enviou (sem revelar o conteúdo)." },
+    { "id": 28, "categoria": "low_profile", "titulo": "Oração por mensagem", "missao": "Mande uma mensagem para um amigo perguntando: \"Como posso orar por você hoje?\"" },
+    { "id": 29, "categoria": "low_profile", "titulo": "Agradecimento", "missao": "Mande uma mensagem de gratidão para um líder ou professor que marcou sua vida." },
+    { "id": 30, "categoria": "low_profile", "titulo": "Playlist do Reino", "missao": "Compartilhe nos stories um louvor que você está ouvindo, com uma frase sobre por que ele te toca." },
+    { "id": 31, "categoria": "low_profile", "titulo": "Reconciliação", "missao": "Mande uma mensagem para alguém com quem você se afastou, só para dizer que se lembrou dela com carinho." },
+
+    { "id": 32, "categoria": "influencer", "titulo": "Fé x ansiedade", "missao": "Grave um story de 30 segundos falando sobre \"Como vencer a ansiedade com fé\"." },
+    { "id": 33, "categoria": "influencer", "titulo": "Áudio no grupo", "missao": "Mande um áudio no grupo da família ou da faculdade falando, em até 30 segundos, sobre o amor de Deus." },
+    { "id": 34, "categoria": "influencer", "titulo": "Por que eu creio", "missao": "Grave um story respondendo: \"Por que eu sigo Jesus?\" em até 30 segundos." },
+    { "id": 35, "categoria": "influencer", "titulo": "Convite", "missao": "Grave um story convidando seus seguidores para o próximo culto de jovens da Shalon." },
+    { "id": 36, "categoria": "influencer", "titulo": "Versículo explicado", "missao": "Grave um story lendo um versículo e explicando com suas palavras o que ele significa pra você." },
+    { "id": 37, "categoria": "influencer", "titulo": "Desafio em cadeia", "missao": "Grave um story contando uma bênção da semana e marque 3 amigos para fazerem o mesmo." }
+  ]
+}
