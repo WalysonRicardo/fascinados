@@ -83,6 +83,11 @@ No Android, o celular também vibra quando é sorteado. O iPhone não permite vi
 ## Regras que o jogo aplica
 
 - As cartas são embaralhadas na mesa a cada partida. Ninguém decora a posição das perguntas.
+- A vez alterna entre os times a cada rodada: Vermelho, Azul, Vermelho… O time que começa é sorteado.
+  - Como são 37 cartas, um time joga 19 vezes e o outro 18.
+- A roleta só passa pelos celulares do time da vez.
+- Dentro de cada time, ninguém é sorteado de novo até todos do time terem sido sorteados.
+  - Quando a volta recomeça, quem foi o último nunca abre a nova volta.
 - Na pergunta bíblica, só o time de quem foi sorteado vota.
   - A votação fecha quando todos do time votam ou quando o tempo acaba.
   - Em caso de empate, vale o voto de quem foi sorteado.

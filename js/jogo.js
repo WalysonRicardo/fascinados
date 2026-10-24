@@ -13,6 +13,9 @@ export function fresh(code, keep = {}) {
     phase: "lobby", // lobby → termo → times → mesa → roleta → escolha → pergunta|desafio → resultado → … → fim
     players: {}, scores: { red: 0, blue: 0 }, used: [], deck: [], drawn: null, card: null, votes: {},
     deadline: 0, rouletteUntil: 0, hi: null, lastSwitch: 0, flashUntil: 0, result: null,
+    turn: null, rouletteTeam: null,                 // time da vez na próxima roleta (alterna a cada rodada)
+    cycle: { red: [], blue: [] }, // quem do time já foi sorteado na volta atual
+    lastDrawn: { red: null, blue: null },
     fast: !!keep.fast, lastAcao: keep.lastAcao || ""
   };
 }
@@ -27,6 +30,9 @@ export function normalize(s) {
   out.used = Array.isArray(s.used) ? s.used : Object.values(s.used || {});
   out.votes = s.votes || {};
   out.deck = Array.isArray(s.deck) ? s.deck : Object.values(s.deck || {});
+  const arr = v => Array.isArray(v) ? v : Object.values(v || {});
+  out.cycle = { red: arr(s.cycle && s.cycle.red), blue: arr(s.cycle && s.cycle.blue) };
+  out.lastDrawn = { red: null, blue: null, ...(s.lastDrawn || {}) };
   if (out.result && out.result.tally && !Array.isArray(out.result.tally)) out.result.tally = Object.values(out.result.tally);
   return out;
 }
@@ -41,6 +47,32 @@ export const list = s => Object.values(s.players).sort((a, b) => a.joinedAt - b.
 export const durations = s => ({ roleta: s.fast ? 3000 : 10000, voto: s.fast ? 15000 : 60000, flash: s.fast ? 1500 : 3000 });
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* ===== Sorteio balanceado =====
+   1. Os times se alternam: Vermelho, Azul, Vermelho, Azul… (quem começa é sorteado).
+   2. Dentro do time, ninguém repete enquanto todos do time não tiverem sido sorteados.
+      Quando a volta fecha, começa outra, e quem foi o último nunca abre a nova volta. */
+const other = t => t === "red" ? "blue" : "red";
+export const teamOf = (s, t) => list(s).filter(p => p.team === t);
+export function chooseNext(s) {
+  let team = s.turn || (Math.random() < 0.5 ? "red" : "blue");
+  if (!teamOf(s, team).length) team = other(team); // time sem ninguém: vai para o outro
+  const members = teamOf(s, team);
+  if (!members.length) return null;
+  const done = new Set(s.cycle[team] || []);
+  let pool = members.filter(p => !done.has(p.id));
+  if (!pool.length) {
+    s.cycle[team] = [];
+    pool = members.length > 1 ? members.filter(p => p.id !== s.lastDrawn[team]) : members;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  return { team, id: pick.id };
+}
+function commitDraw(s, team, id) {
+  s.cycle[team] = [...(s.cycle[team] || []).filter(x => x !== id), id];
+  s.lastDrawn[team] = id;
+  s.turn = other(team);
+}
+
 const trimTo = (v, n) => String(v || "").trim().slice(0, n);
 
 function assignTeams(s, now) {
@@ -93,11 +125,15 @@ export function apply(s, from, a, now, cards) {
     case "rounds":
       if (s.phase !== "times" || s.flashUntil) return false;
       s.deck = shuffle(cards.map(c => c.id)); // embaralha a mesa a cada partida
+      s.turn = Math.random() < 0.5 ? "red" : "blue"; s.cycle = { red: [], blue: [] }; s.lastDrawn = { red: null, blue: null };
       s.phase = "mesa"; return true;
     case "spin":
       if (s.phase !== "mesa" && s.phase !== "resultado") return false;
       if (s.used.length >= cards.length || !list(s).length) return false;
-      s.phase = "roleta"; s.rouletteUntil = now + durations(s).roleta; s.hi = null; s.lastSwitch = 0; s.card = null; s.result = null; s.drawn = null;
+      const next = chooseNext(s);
+      if (!next) return false;
+      s.phase = "roleta"; s.rouletteUntil = now + durations(s).roleta; s.hi = null; s.lastSwitch = 0; s.card = null; s.result = null;
+      s.drawn = next.id; s.rouletteTeam = next.team; // decidido agora; a roleta só faz o suspense
       return true;
     case "pick": {
       if (s.phase !== "escolha" || (from !== "host" && from !== s.drawn)) return false;
@@ -134,11 +170,13 @@ export function apply(s, from, a, now, cards) {
 // Relógio do telão. Devolve true se o estado mudou (precisa salvar).
 export function tick(s, now, cards) {
   if (s.phase === "roleta") {
-    const pool = list(s);
-    if (!pool.length) { s.phase = "mesa"; return true; }
+    // A luz verde passeia só pelos celulares do time da vez e para em quem foi sorteado.
+    if (!s.players[s.drawn]) { const n = chooseNext(s); if (!n) { s.phase = "mesa"; return true; } s.drawn = n.id; s.rouletteTeam = n.team; }
+    const team = s.rouletteTeam || s.players[s.drawn].team;
+    const pool = teamOf(s, team);
     const left = s.rouletteUntil - now;
     if (left <= 0) {
-      s.drawn = s.hi && s.players[s.hi] ? s.hi : pool[Math.floor(Math.random() * pool.length)].id;
+      commitDraw(s, team, s.drawn);
       s.hi = s.drawn; s.phase = "escolha";
       return true;
     }
@@ -146,7 +184,8 @@ export function tick(s, now, cards) {
     const step = 90 + 430 * prog * prog; // começa rápido e vai freando
     if (now - s.lastSwitch > step) {
       const others = pool.length > 1 ? pool.filter(p => p.id !== s.hi) : pool;
-      s.hi = others[Math.floor(Math.random() * others.length)].id;
+      // Nas últimas trocas, garante que a luz pare no sorteado.
+      s.hi = left < step * 1.2 ? s.drawn : others[Math.floor(Math.random() * others.length)].id;
       s.lastSwitch = now;
       return true;
     }

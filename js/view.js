@@ -53,9 +53,11 @@ export function hostHTML(S, cards, cats, now, joinUrl) {
         <div class="row"><span class="eyebrow">${cards.length} cartas na mesa</span><button class="big" data-host="rounds">Começar rodadas</button></div>`;
     case "mesa": case "roleta": case "escolha": {
       let side;
-      if (S.phase === "mesa") side = `<p>${cards.length - S.used.length} cartas restantes. Quando todos estiverem prontos, gire a roleta.</p>
+      const turnTeam = S.phase === "mesa" ? S.turn : S.rouletteTeam;
+      const turnTag = turnTeam ? `<div class="turn" style="--tc:${TEAM[turnTeam].cor}">Vez do ${TEAM[turnTeam].nome}</div>` : "";
+      if (S.phase === "mesa") side = `${turnTag}<p>${cards.length - S.used.length} cartas restantes. Quando todos estiverem prontos, gire a roleta.</p>
         <button class="big" data-host="spin">Girar roleta</button><button class="ghost" data-host="end">Encerrar partida</button>`;
-      else if (S.phase === "roleta") side = `<div class="eyebrow">Quem será?</div><div class="count">${secs(S.rouletteUntil - now)}</div>
+      else if (S.phase === "roleta") side = `${turnTag}<div class="eyebrow">Quem será?</div><div class="count">${secs(S.rouletteUntil - now)}</div>
         <div class="flick">${S.hi && S.players[S.hi] ? esc(S.players[S.hi].name) : "…"}</div>`;
       else side = `${drawn ? chosenHTML(drawn, "Sorteado") : ""}<p>Escolha uma carta pelo celular ou toque numa carta aqui no telão.</p>`;
       return `<div class="row">${scoreHTML(S)}<span class="eyebrow">Rodada ${S.used.length + 1} de ${cards.length}</span></div>
@@ -134,7 +136,7 @@ export function phoneView(S, me, cards, now) {
     case "times":
       if (S.flashUntil) return { cls: "flash", html: `<div class="center"><h4>Sorteando…</h4></div>` };
       return { cls: teamCls, html: `<div class="center"><p>Você é do</p><h4 class="huge">${TEAM[p.team].nome.toUpperCase()}</h4></div>` };
-    case "mesa": return { cls: teamCls, html: `<div class="center"><h4>${TEAM[p.team].nome}</h4><p class="muted">Fique de olho: a roleta pode parar em você.</p></div>` };
+    case "mesa": return { cls: teamCls, html: `<div class="center"><h4>${TEAM[p.team].nome}</h4><p class="muted">${S.turn === p.team ? "Próxima vez é do seu time. A roleta pode parar em você!" : "Próxima vez é do outro time."}</p></div>` };
     case "roleta": return { cls: S.hi === me ? "lit" : "dim", html: `<div class="center"><h4 class="huge">${S.hi === me ? "🫵" : ""}</h4></div>` };
     case "escolha":
       if (me === S.drawn) return { cls: "lit", html: `<h4>É VOCÊ!</h4><p>Escolha uma carta:</p>

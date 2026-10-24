@@ -209,3 +209,4 @@ body.phonepage { margin: 0; background: var(--stage); }
 .confetti { position: absolute; top: -3%; width: .9cqw; height: 1.5cqw; border-radius: .15cqw; animation-name: fall; animation-timing-function: cubic-bezier(.3,.6,.6,1); animation-fill-mode: forwards; }
 @keyframes fall { to { transform: translate(var(--dx), 110cqh) rotate(var(--r)); opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+.turn { align-self: flex-start; font-family: var(--f-display); font-size: 1.8cqw; padding: .6cqw 1.4cqw; border-radius: 999px; color: #fff; background: var(--tc); }
