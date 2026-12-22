@@ -5,6 +5,7 @@ import { fresh, normalize, clean, apply, tick, HOST_ONLY, list, durations } from
 import { sfx, tension, resetTension, unlock, isOn, setOn } from "./som.js";
 import { hostHTML } from "./view.js";
 import { floatEmoji, loadCards } from "./comum.js";
+import { setNatal } from "./natal.js"; // NATAL
 
 const $ = id => document.getElementById(id);
 const newCode = () => String(Math.floor(1000 + Math.random() * 9000));
@@ -28,7 +29,10 @@ async function openRoom(c, reuse) {
   S.code = code;
   publish();
   stopActions = api.onActions(code, S.lastAcao, (key, a) => {
-    if (!a || key <= S.lastAcao) return;
+    if (!a) return;
+    // Presença chega com chave reservada na conexão (pode ser mais antiga); não mexe na ordem.
+    if (a.type === "online" || a.type === "offline") { if (apply(S, a.from, a, api.now(), cards)) publish(); return; }
+    if (key <= S.lastAcao) return;
     S.lastAcao = key;
     if (HOST_ONLY.has(a.type)) return; // celular não manda no jogo
     apply(S, a.from, a, api.now(), cards);
@@ -58,7 +62,9 @@ function cues() {
   const cur = {
     phase: S.phase, hi: S.hi, flash: !!S.flashUntil,
     acc: players.filter(p => p.accepted).length, cal: players.filter(p => p.calice).length,
-    votes: Object.keys(S.votes).length, result: S.result
+    votes: Object.keys(S.votes).length, result: S.result,
+    chStage: S.ch && S.ch.stage, chOver: !!(S.ch && S.ch.over), chLeft: S.ch && S.ch.stage === "run" ? Math.ceil((S.ch.endsAt - api.now()) / 1000) : null,
+    mode: S.mode
   };
   if (prev) {
     const entered = ph => cur.phase === ph && prev.phase !== ph;
@@ -74,6 +80,11 @@ function cues() {
       if (cur.result.ok) { sfx.win(); confetti(cur.result.team === "red" ? ["#e5383b", "#ff8a8c", "#f2c14e"] : ["#2f6fed", "#8db1ff", "#f2c14e"], 70); }
       else sfx.lose();
     }
+    if (cur.chStage === "run" && prev.chStage !== "run") sfx.ding();
+    if (cur.chStage === "run" && !cur.chOver && cur.chLeft !== prev.chLeft && cur.chLeft <= 5 && cur.chLeft > 0) sfx.beep(false);
+    if (cur.chOver && !prev.chOver) sfx.beep(true);
+    if (entered("surpresa")) { sfx.bells(); confetti(["#f4c95d", "#ffffff", "#c8102e", "#1f7a4d"], 90); } // NATAL
+    if (cur.mode === "natal" && prev.mode !== "natal") sfx.bells(); // NATAL
     if (entered("fim")) { sfx.fanfare(); setTimeout(() => confetti(["#e5383b", "#2f6fed", "#f2c14e", "#22d36b", "#ffffff"], 160), 1400); }
   }
   if (cur.phase === "pergunta") tension(S.deadline - api.now(), durations(S).voto);
@@ -107,6 +118,7 @@ function render() {
     if (qr && window.QRCode) new window.QRCode(qr, { text: joinUrl(), width: 256, height: 256, correctLevel: window.QRCode.CorrectLevel.M });
   }
   $("fast").setAttribute("aria-pressed", String(!!S.fast));
+  setNatal(S.mode === "natal", $("tvsnow")); // NATAL
   $("sala").textContent = "Sala " + code;
 }
 
@@ -121,6 +133,7 @@ $("tvin").addEventListener("click", e => {
   const a = { type: b.dataset.host };
   if (b.dataset.id) a.id = isNaN(+b.dataset.id) ? b.dataset.id : +b.dataset.id;
   if (b.dataset.ok) a.ok = b.dataset.ok === "1";
+  if (b.dataset.secs) a.secs = +b.dataset.secs;
   if (apply(S, "host", a, api.now(), cards)) publish();
 });
 const somBtn = $("som");

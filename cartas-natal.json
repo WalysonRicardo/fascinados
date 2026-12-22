@@ -1,0 +1,413 @@
+{
+ "jogo": "Fascinados · Expansão de Natal",
+ "cartasPorPartida": 12,
+ "distribuicaoPorPartida": {
+  "biblica": 4,
+  "jesus_crazy": 2,
+  "faustao": 2,
+  "low_profile": 2,
+  "influencer": 2
+ },
+ "cartas": [
+  {
+   "id": 201,
+   "categoria": "biblica",
+   "pergunta": "Qual profeta anunciou que uma virgem conceberia e daria à luz um filho chamado Emanuel?",
+   "alternativas": [
+    "Jeremias",
+    "Isaías",
+    "Miqueias",
+    "Malaquias"
+   ],
+   "correta": 1,
+   "referencia": "Isaías 7:14"
+  },
+  {
+   "id": 202,
+   "categoria": "biblica",
+   "pergunta": "Segundo o profeta Miqueias, em que cidade nasceria aquele que governaria Israel?",
+   "alternativas": [
+    "Nazaré",
+    "Jerusalém",
+    "Belém",
+    "Hebrom"
+   ],
+   "correta": 2,
+   "referencia": "Miqueias 5:2"
+  },
+  {
+   "id": 203,
+   "categoria": "biblica",
+   "pergunta": "O que significa o nome Emanuel?",
+   "alternativas": [
+    "Deus salva",
+    "Deus conosco",
+    "Príncipe da paz",
+    "Filho de Davi"
+   ],
+   "correta": 1,
+   "referencia": "Mateus 1:23"
+  },
+  {
+   "id": 204,
+   "categoria": "biblica",
+   "pergunta": "Qual anjo anunciou a Maria que ela seria mãe de Jesus?",
+   "alternativas": [
+    "Miguel",
+    "Rafael",
+    "Gabriel",
+    "Uriel"
+   ],
+   "correta": 2,
+   "referencia": "Lucas 1:26-31"
+  },
+  {
+   "id": 205,
+   "categoria": "biblica",
+   "pergunta": "Em qual cidade Maria morava quando recebeu o anúncio do anjo?",
+   "alternativas": [
+    "Belém",
+    "Nazaré",
+    "Cafarnaum",
+    "Jericó"
+   ],
+   "correta": 1,
+   "referencia": "Lucas 1:26-27"
+  },
+  {
+   "id": 206,
+   "categoria": "biblica",
+   "pergunta": "Qual imperador romano ordenou o recenseamento que levou José e Maria a Belém?",
+   "alternativas": [
+    "Tibério",
+    "Nero",
+    "César Augusto",
+    "Herodes"
+   ],
+   "correta": 2,
+   "referencia": "Lucas 2:1-4"
+  },
+  {
+   "id": 207,
+   "categoria": "biblica",
+   "pergunta": "Onde Maria deitou o menino Jesus logo depois do nascimento?",
+   "alternativas": [
+    "Num berço",
+    "Numa manjedoura",
+    "Num cesto",
+    "Num altar"
+   ],
+   "correta": 1,
+   "referencia": "Lucas 2:7"
+  },
+  {
+   "id": 208,
+   "categoria": "biblica",
+   "pergunta": "Quem recebeu primeiro do anjo a notícia de que o Salvador havia nascido?",
+   "alternativas": [
+    "Os magos",
+    "Os sacerdotes",
+    "Os pastores",
+    "Os fariseus"
+   ],
+   "correta": 2,
+   "referencia": "Lucas 2:8-11"
+  },
+  {
+   "id": 209,
+   "categoria": "biblica",
+   "pergunta": "Quais presentes os magos ofereceram ao menino?",
+   "alternativas": [
+    "Ouro, incenso e mirra",
+    "Prata, ouro e perfume",
+    "Ouro, óleo e pão",
+    "Incenso, linho e mirra"
+   ],
+   "correta": 0,
+   "referencia": "Mateus 2:11"
+  },
+  {
+   "id": 210,
+   "categoria": "biblica",
+   "pergunta": "Qual rei mandou matar os meninos de Belém tentando atingir Jesus?",
+   "alternativas": [
+    "Herodes",
+    "Saul",
+    "Acabe",
+    "Pilatos"
+   ],
+   "correta": 0,
+   "referencia": "Mateus 2:16"
+  },
+  {
+   "id": 211,
+   "categoria": "biblica",
+   "pergunta": "Para qual país José fugiu com Maria e o menino?",
+   "alternativas": [
+    "Babilônia",
+    "Egito",
+    "Síria",
+    "Grécia"
+   ],
+   "correta": 1,
+   "referencia": "Mateus 2:13-14"
+  },
+  {
+   "id": 212,
+   "categoria": "biblica",
+   "pergunta": "Isaías 9:6 chama o menino de Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade e…",
+   "alternativas": [
+    "Rei dos reis",
+    "Príncipe da Paz",
+    "Leão de Judá",
+    "Bom Pastor"
+   ],
+   "correta": 1,
+   "referencia": "Isaías 9:6"
+  },
+  {
+   "id": 213,
+   "categoria": "biblica",
+   "pergunta": "Segundo a bênção de Jacó, de qual tribo não se afastaria o cetro até a vinda do Messias?",
+   "alternativas": [
+    "Levi",
+    "Judá",
+    "Benjamim",
+    "Efraim"
+   ],
+   "correta": 1,
+   "referencia": "Gênesis 49:10"
+  },
+  {
+   "id": 214,
+   "categoria": "biblica",
+   "pergunta": "Qual parenta de Maria ficou cheia do Espírito Santo quando Maria a visitou?",
+   "alternativas": [
+    "Ana",
+    "Isabel",
+    "Marta",
+    "Salomé"
+   ],
+   "correta": 1,
+   "referencia": "Lucas 1:36-41"
+  },
+  {
+   "id": 215,
+   "categoria": "biblica",
+   "pergunta": "Qual homem justo tomou o menino Jesus nos braços no templo e louvou a Deus?",
+   "alternativas": [
+    "Zacarias",
+    "Simeão",
+    "Nicodemos",
+    "José de Arimateia"
+   ],
+   "correta": 1,
+   "referencia": "Lucas 2:25-28"
+  },
+  {
+   "id": 216,
+   "categoria": "biblica",
+   "pergunta": "Qual profetisa idosa falava do menino a todos que esperavam a redenção de Jerusalém?",
+   "alternativas": [
+    "Ana",
+    "Débora",
+    "Hulda",
+    "Miriã"
+   ],
+   "correta": 0,
+   "referencia": "Lucas 2:36-38"
+  },
+  {
+   "id": 217,
+   "categoria": "jesus_crazy",
+   "titulo": "Coral de anjos",
+   "missao": "Reúna seu time e cante \"Glória a Deus nas alturas\" como um coral de anjos, com gestos e tudo."
+  },
+  {
+   "id": 218,
+   "categoria": "jesus_crazy",
+   "titulo": "Pastor apressado",
+   "missao": "Encene um pastor correndo para Belém e contando a novidade, de forma exagerada, para cada pessoa da sala."
+  },
+  {
+   "id": 219,
+   "categoria": "jesus_crazy",
+   "titulo": "O verdadeiro aniversariante",
+   "missao": "Faça um discurso inflamado de 1 minuto explicando quem é o verdadeiro aniversariante do Natal."
+  },
+  {
+   "id": 220,
+   "categoria": "jesus_crazy",
+   "titulo": "Jingle do Salvador",
+   "missao": "Invente um jingle natalino de 4 versos sobre o nascimento de Jesus e cante para a sala."
+  },
+  {
+   "id": 221,
+   "categoria": "jesus_crazy",
+   "titulo": "Parabéns pra Jesus",
+   "missao": "Puxe um \"Parabéns pra você\" para Jesus e faça a sala inteira cantar junto, com palmas."
+  },
+  {
+   "id": 222,
+   "categoria": "jesus_crazy",
+   "titulo": "Estrela guia",
+   "missao": "Guie um colega de olhos vendados pela sala só com a sua voz, como a estrela guiou os magos."
+  },
+  {
+   "id": 223,
+   "categoria": "jesus_crazy",
+   "titulo": "Narrador da manjedoura",
+   "missao": "Narre o nascimento de Jesus como um locutor de futebol, com direito a grito de gol no final."
+  },
+  {
+   "id": 224,
+   "categoria": "jesus_crazy",
+   "titulo": "Abraço de Natal",
+   "missao": "Dê um abraço em cada pessoa do time rival dizendo: \"Jesus nasceu por você!\""
+  },
+  {
+   "id": 225,
+   "categoria": "faustao",
+   "titulo": "Noite Feliz",
+   "missao": "Cante a primeira estrofe de \"Noite Feliz\" sem errar."
+  },
+  {
+   "id": 226,
+   "categoria": "faustao",
+   "titulo": "Mímica natalina",
+   "missao": "Faça a mímica de uma cena do Natal escolhida pelo líder. Seu time tem 45 segundos para adivinhar."
+  },
+  {
+   "id": 227,
+   "categoria": "faustao",
+   "titulo": "Presépio vivo",
+   "missao": "Em 1 minuto, monte um presépio vivo com pessoas da sala e explique quem é cada personagem."
+  },
+  {
+   "id": 228,
+   "categoria": "faustao",
+   "titulo": "Pregação de Natal",
+   "missao": "Pregue por 1 minuto sobre Lucas 2:10-11."
+  },
+  {
+   "id": 229,
+   "categoria": "faustao",
+   "titulo": "Personagem do Natal",
+   "missao": "Dê 3 dicas de um personagem do Natal (Maria, José, Simeão…) sem dizer o nome. Seu time precisa acertar."
+  },
+  {
+   "id": 230,
+   "categoria": "faustao",
+   "titulo": "Linha do tempo",
+   "missao": "Conte a história do Natal em ordem, do anúncio a Maria até a fuga para o Egito, em 1 minuto."
+  },
+  {
+   "id": 231,
+   "categoria": "faustao",
+   "titulo": "E se Ele não viesse?",
+   "missao": "Responda em até 1 minuto: \"Se Jesus não tivesse nascido, o que seria diferente na minha vida?\""
+  },
+  {
+   "id": 232,
+   "categoria": "faustao",
+   "titulo": "Hino natalino",
+   "missao": "Cante pelo menos o refrão de um louvor de Natal escolhido pelo time rival."
+  },
+  {
+   "id": 233,
+   "categoria": "low_profile",
+   "titulo": "Cartão de Natal",
+   "missao": "Mande uma mensagem de Natal para alguém que vai passar as festas sozinho, lembrando que Jesus nasceu por ela."
+  },
+  {
+   "id": 234,
+   "categoria": "low_profile",
+   "titulo": "Gratidão de fim de ano",
+   "missao": "Mande uma mensagem para um amigo agradecendo pela amizade neste ano."
+  },
+  {
+   "id": 235,
+   "categoria": "low_profile",
+   "titulo": "Presente que não se compra",
+   "missao": "Escreva num papel uma qualidade de alguém da sala e entregue discretamente para essa pessoa."
+  },
+  {
+   "id": 236,
+   "categoria": "low_profile",
+   "titulo": "Versículo para a família",
+   "missao": "Mande no grupo da família Lucas 2:11, sem comentar mais nada."
+  },
+  {
+   "id": 237,
+   "categoria": "low_profile",
+   "titulo": "Paz na Terra",
+   "missao": "Mande uma mensagem para alguém com quem você se desentendeu este ano, desejando um Natal abençoado."
+  },
+  {
+   "id": 238,
+   "categoria": "low_profile",
+   "titulo": "Oração ao aniversariante",
+   "missao": "Agradeça a Jesus em silêncio por ter vindo ao mundo e escreva uma frase dessa oração para mostrar só ao líder."
+  },
+  {
+   "id": 239,
+   "categoria": "low_profile",
+   "titulo": "Natal de alguém",
+   "missao": "Combine com o líder uma doação (alimento, roupa ou brinquedo) para quem precisa neste Natal."
+  },
+  {
+   "id": 240,
+   "categoria": "low_profile",
+   "titulo": "Status do presépio",
+   "missao": "Coloque no status uma imagem de presépio ou um versículo sobre o nascimento de Jesus, sem foto sua."
+  },
+  {
+   "id": 241,
+   "categoria": "influencer",
+   "titulo": "O aniversariante",
+   "missao": "Grave um story de 30 segundos explicando para seus seguidores quem é o aniversariante do Natal."
+  },
+  {
+   "id": 242,
+   "categoria": "influencer",
+   "titulo": "Meu Natal com Jesus",
+   "missao": "Grave um story contando o que o nascimento de Jesus significa para você."
+  },
+  {
+   "id": 243,
+   "categoria": "influencer",
+   "titulo": "Lucas 2 em vídeo",
+   "missao": "Grave um vídeo lendo Lucas 2:10-11 com uma música de Natal de fundo."
+  },
+  {
+   "id": 244,
+   "categoria": "influencer",
+   "titulo": "Convite de Natal",
+   "missao": "Grave um story convidando seus amigos para o culto de Natal da Shalon."
+  },
+  {
+   "id": 245,
+   "categoria": "influencer",
+   "titulo": "Presente para Jesus",
+   "missao": "Grave um story respondendo: \"Que presente eu quero dar a Jesus neste Natal?\""
+  },
+  {
+   "id": 246,
+   "categoria": "influencer",
+   "titulo": "Enquete natalina",
+   "missao": "Poste uma enquete nos stories: \"O Natal é sobre…\" com as opções \"Presentes\" e \"Jesus\"."
+  },
+  {
+   "id": 247,
+   "categoria": "influencer",
+   "titulo": "Retrospectiva",
+   "missao": "Grave um story de até 30 segundos contando uma bênção de Deus neste ano."
+  },
+  {
+   "id": 248,
+   "categoria": "influencer",
+   "titulo": "Pose de presépio",
+   "missao": "Tire uma foto com seu time em pose de presépio e poste com a legenda \"Jesus é o motivo\"."
+  }
+ ]
+}

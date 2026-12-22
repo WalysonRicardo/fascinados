@@ -79,6 +79,12 @@ export const sfx = {
   win() { if (!ready()) return; [72, 76, 79, 84].forEach((n, i) => tone(note(n), i === 3 ? 0.8 : 0.18, { type: "triangle", vol: 0.22, at: i * 0.1 })); tone(note(48), 0.9, { type: "sawtooth", vol: 0.06, at: 0.3 }); },
   // 0 pontos / arregou: "uóóó"
   lose() { if (!ready()) return; [[67, 66], [66, 65], [65, 64], [64, 58]].forEach(([a, b], i) => tone(note(a), i === 3 ? 0.9 : 0.32, { type: "sawtooth", vol: 0.09, at: i * 0.34, to: note(b) })); },
+  // NATAL: sinos (trecho de Jingle Bells, domínio público)
+  bells() {
+    if (!ready()) return;
+    const m = [[76, 0], [76, .18], [76, .36], [76, .72], [76, .9], [76, 1.08], [76, 1.44], [79, 1.62], [72, 1.8], [74, 2.04], [76, 2.28]];
+    m.forEach(([n, t], i) => { tone(note(n + 12), i === m.length - 1 ? 1.2 : 0.4, { type: "sine", vol: 0.12, at: t }); tone(note(n + 24), 0.25, { type: "triangle", vol: 0.04, at: t }); });
+  },
   // Fim de jogo
   fanfare() {
     if (!ready()) return;

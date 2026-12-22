@@ -3,6 +3,7 @@ import { connect } from "./net.js";
 import { normalize } from "./jogo.js";
 import { phoneView, joinForm, esc } from "./view.js";
 import { floatEmoji, loadCards } from "./comum.js";
+import { setNatal } from "./natal.js"; // NATAL
 
 const $ = id => document.getElementById(id);
 const scr = $("screen");
@@ -57,10 +58,14 @@ async function start() {
       was = { phase: S.phase, hi: S.hi, flash: !!S.flashUntil };
     }
     if (S && S.players[me] && editing && S.phase !== "lobby") editing = false;
+    if (S && S.players[me] && S.phase === "surpresa" && S.surpriseWho === me && was.surp !== me) buzz([300, 100, 300]);
+    was.surp = S && S.surpriseWho;
+    setNatal(!!S && S.mode === "natal", $("snow")); // NATAL
     render();
   });
   api.onEmoji(code, e => floatEmoji($("fx"), e, "30px"));
-  setInterval(() => { if (S && S.phase === "pergunta") render(); }, 250);
+  setInterval(() => { if (S && (S.phase === "pergunta" || (S.phase === "desafio" && S.ch && S.ch.stage === "run"))) render(); }, 250);
+  api.presence(code);
 
   const send = a => api.send(code, a);
   scr.addEventListener("submit", e => {
@@ -81,6 +86,11 @@ async function start() {
     if (t === "edit") { editing = true; return render(); }
     if (t === "pick") return send({ type: "pick", id: +b.dataset.id });
     if (t === "vote") return send({ type: "vote", i: +b.dataset.i });
+    if (t === "chTime") {
+      const custom = ($("custom") && $("custom").value) || "";
+      scr.querySelectorAll("[data-p=chTime]").forEach(x => x.disabled = true);
+      return send({ type: "chTime", secs: +b.dataset.secs, custom });
+    }
     send({ type: t });
   });
 

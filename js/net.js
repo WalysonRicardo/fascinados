@@ -42,6 +42,15 @@ async function connectFirebase() {
       const q = afterKey ? db.query(base, db.orderByKey(), db.startAfter(afterKey)) : base;
       return db.onChildAdded(q, s => cb(s.key, s.val()));
     },
+    // Presença: avisa a TV quando este celular entra e, pelo próprio Firebase, quando cai a conexão.
+    presence(code) {
+      return db.onValue(R(".info/connected"), s => {
+        if (s.val() !== true) return;
+        const off = db.push(R(`salas/${code}/acoes`)); // só reserva a chave
+        db.onDisconnect(off).set({ type: "offline", from: uid, t: db.serverTimestamp() });
+        db.push(R(`salas/${code}/acoes`), { type: "online", from: uid, t: db.serverTimestamp() });
+      });
+    },
     emoji(code, e) { return db.push(R(`salas/${code}/emojis`), { e, t: db.serverTimestamp() }); },
     onEmoji(code, cb) {
       const since = now() - 2000;
@@ -76,6 +85,11 @@ function connectLocal() {
     },
     send(code, action) { bc.postMessage({ k: "acao", code, key: key(), a: { ...action, from: uid } }); },
     onActions(code, afterKey, cb) { return listen(m => { if (m.k === "acao" && m.code === code) cb(m.key, m.a); }); },
+    presence(code) {
+      const send = type => bc.postMessage({ k: "acao", code, key: key(), a: { type, from: uid } });
+      send("online");
+      addEventListener("pagehide", () => send("offline"));
+    },
     emoji(code, e) { bc.postMessage({ k: "emoji", code, e }); emojiSubs.forEach(fn => fn(e)); },
     onEmoji(code, cb) {
       emojiSubs.push(cb);
