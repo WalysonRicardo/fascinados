@@ -88,7 +88,7 @@ export function hostHTML(S, cards, cats, now, joinUrl) {
       if (!S.ch) body = `${head}<p class="mission">${esc(card.missao)}</p>${judge}`;
       else if (S.ch.stage === "rival") body = `${head}<p class="mission">${esc(card.missao)}</p>
         <div class="waiting" style="--tc:${rival ? rival.cor : "var(--gold)"}"><b>${rival ? rival.nome : "Time rival"} está decidindo pelo celular</b>
-          <span>${CUSTOM.has(card.categoria) ? "Eles escolhem o tempo e podem criar um desafio diferente." : "Eles escolhem quanto tempo a missão vai ter."}</span></div>
+          <span>${CUSTOM.has(card.categoria) ? "Eles escolhem o tempo e podem criar um desafio diferente." : "Eles escolhem quanto tempo a missão vai ter."} O tempo escolhido volta para eles no próximo desafio com tempo.</span></div>
         <div class="row" style="justify-content:flex-start"><span class="eyebrow">Escolher pelo time:</span>${TIME_OPTIONS.map(t => `<button class="ghost" data-host="chTime" data-secs="${t}">${timeLabel(t)}</button>`).join("")}</div>`;
       else {
         const left = secs(S.ch.endsAt - now);
@@ -96,7 +96,7 @@ export function hostHTML(S, cards, cats, now, joinUrl) {
           <p class="mission">${esc(missionText(S, card))}</p>
           <div class="row" style="justify-content:flex-start;margin-bottom:1.6cqw">
             <span class="chtimer ${S.ch.over ? "over" : left <= 10 ? "low" : ""}">${S.ch.over ? "TEMPO ESGOTADO" : clock(left)}</span>
-            <span class="eyebrow">${timeLabel(S.ch.secs)} escolhido por ${esc(S.ch.by)}</span>
+            <span class="eyebrow">${S.ch.harvest ? `Colheita: ${timeLabel(S.ch.secs)}, o tempo que o ${esc(S.ch.by)} escolheu para o rival` : `${timeLabel(S.ch.secs)} escolhido por ${esc(S.ch.by)}`}</span>
             ${S.ch.custom ? `<button class="ghost" data-host="chUseCard">Usar o desafio da carta</button>` : ""}</div>${judge}`;
       }
       return `<div class="row">${scoreHTML(S)}</div><div class="reveal">${faceHTML(S, card, cats)}<div>${body}</div></div>`;
@@ -186,12 +186,12 @@ export function phoneView(S, me, cards, now) {
           <p>Quanto tempo ${esc(drawn?.name)} terá para cumprir esta missão?</p><p class="pq">${esc(card.missao)}</p>
           ${CUSTOM.has(card.categoria) ? `<label for="custom">Ou crie outro desafio (opcional)</label><textarea id="custom" maxlength="160" rows="3" placeholder="Escreva um desafio Low Profile para o outro time"></textarea>` : ""}
           <div class="times">${TIME_OPTIONS.map(t => `<button class="pbtn" data-p="chTime" data-secs="${t}">${timeLabel(t)}</button>`).join("")}</div>
-          <p class="muted" style="text-align:center">Vale a primeira escolha do time.</p>` };
+          <p class="muted" style="text-align:center">Vale a primeira escolha do time. Atenção: o tempo que vocês escolherem volta para vocês no próximo desafio com tempo!</p>` };
         if (me === S.drawn) return { cls: "lit", html: `<h4>Sua missão</h4><p class="pq">${esc(card.missao)}</p><p style="margin-top:auto">O time rival está escolhendo o seu tempo…</p>` };
         return { cls: teamCls, html: `<div class="center"><h4>${esc(drawn?.name)} em missão</h4><p class="muted">O time rival está escolhendo o tempo…</p></div>` };
       }
       const timer = S.ch && S.ch.stage === "run" ? `<div class="ptimer">${S.ch.over ? "Tempo esgotado" : clock(secs(S.ch.endsAt - now))}</div>` : "";
-      if (me === S.drawn) return { cls: "lit", html: `${timer}<h4>Sua missão</h4>${S.ch && S.ch.custom ? `<p><b>Desafio criado pelo time rival:</b></p>` : ""}<p class="pq">${esc(missionText(S, card))}</p><p style="margin-top:auto">O líder valida no telão.</p>` };
+      if (me === S.drawn) return { cls: "lit", html: `${timer}<h4>Sua missão</h4>${S.ch && S.ch.harvest ? `<p><b>O que se planta se colhe:</b> seu time escolheu ${timeLabel(S.ch.secs)} para o rival, e agora esse é o seu tempo.</p>` : ""}${S.ch && S.ch.custom ? `<p><b>Desafio criado pelo time rival:</b></p>` : ""}<p class="pq">${esc(missionText(S, card))}</p><p style="margin-top:auto">O líder valida no telão.</p>` };
       return { cls: teamCls, html: `${timer}<div class="center"><h4>${esc(drawn?.name)} em missão</h4><p class="muted">${esc(S.ch && S.ch.custom ? missionText(S, card) : card.titulo)}</p></div>` };
     }
     case "surpresa": // NATAL

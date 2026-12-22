@@ -33,6 +33,7 @@ export function fresh(code, keep = {}) {
     turn: null, rouletteTeam: null,  // time da vez na próxima roleta (alterna a cada rodada)
     cycle: { red: [], blue: [] },    // quem do time já foi sorteado na volta atual
     lastDrawn: { red: null, blue: null },
+    owed: { red: 0, blue: 0 },       // "o que se planta se colhe": tempo que cada time escolheu para o rival e vai receber de volta
     ch: null,                        // desafio cronometrado: { stage: "rival"|"run", secs, custom, by, endsAt, over }
     surprise: { next: 0, done: [] }, surpriseWho: null, // NATAL: momento surpresa
     online: keep.online || {},
@@ -55,6 +56,7 @@ export function normalize(s) {
   out.surprise = { next: 0, ...(s.surprise || {}), done: arr(s.surprise && s.surprise.done) };
   out.online = s.online || {};
   out.ch = s.ch || null;
+  out.owed = { red: 0, blue: 0, ...(s.owed || {}) };
   if (out.result && out.result.tally && !Array.isArray(out.result.tally)) out.result.tally = Object.values(out.result.tally);
   return out;
 }
@@ -191,6 +193,7 @@ export function apply(s, from, a, now, cards) {
       s.deck = buildDeck(s, cards); s.used = [];
       s.turn = Math.random() < 0.5 ? "red" : "blue"; s.cycle = { red: [], blue: [] }; s.lastDrawn = { red: null, blue: null };
       s.surprise = { next: s.mode === "natal" ? rand(2, 4) : 0, done: [] };
+      s.owed = { red: 0, blue: 0 };
       s.phase = "mesa"; return true;
     case "spin":
       if (s.phase !== "mesa" && s.phase !== "resultado") return false;
@@ -206,7 +209,15 @@ export function apply(s, from, a, now, cards) {
       if (c.categoria === "biblica") { s.phase = "pergunta"; s.deadline = now + durations(s).voto; }
       else {
         s.phase = "desafio";
-        if (TIMED.has(c.categoria)) s.ch = { stage: "rival", secs: 0, custom: "", by: "", endsAt: 0, over: false };
+        if (TIMED.has(c.categoria)) {
+          const team = s.players[s.drawn] && s.players[s.drawn].team;
+          if (team && s.owed[team]) {
+            // Colheita: o time recebe o tempo que ele mesmo escolheu para o rival. Depois volta ao normal.
+            const secs = s.owed[team];
+            s.owed[team] = 0;
+            s.ch = { stage: "run", secs, custom: "", by: TEAM[team].nome, harvest: true, endsAt: now + secs * 1000 / (s.fast ? 6 : 1), over: false };
+          } else s.ch = { stage: "rival", secs: 0, custom: "", by: "", endsAt: 0, over: false };
+        }
       }
       return true;
     }
@@ -222,6 +233,7 @@ export function apply(s, from, a, now, cards) {
       s.ch.custom = card && CUSTOM.has(card.categoria) ? trimTo(a.custom, 160) : "";
       s.ch.by = from === "host" ? "Líder" : p.name;
       s.ch.stage = "run";
+      if (drawnTeam) s.owed[other(drawnTeam)] = secs; // o tempo escolhido volta para quem escolheu
       s.ch.endsAt = now + secs * 1000 / (s.fast ? 6 : 1);
       return true;
     }

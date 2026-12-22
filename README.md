@@ -68,6 +68,7 @@ Se o login anônimo der erro depois de publicar, vá em **Authentication › Con
 - **Jesus Crazy e Low Profile:** depois que a carta é revelada, o celular do **time rival** mostra as opções **1min30, 2 min ou 3 min**. Vale a primeira escolha do time. A TV mostra a contagem regressiva, e o líder valida no fim.
   - **No Low Profile**, o time rival também pode **criar outro desafio** (até 160 letras) no lugar da carta. Se o desafio criado não for adequado, o líder toca em **Usar o desafio da carta**.
   - Se o time rival demorar, o líder pode escolher o tempo pela TV.
+  - **O que se planta se colhe:** o tempo que um time escolhe para o rival volta para ele. No próximo Jesus Crazy ou Low Profile desse time, o tempo é automaticamente o que ele escolheu, e o rival não escolhe. Depois disso volta ao normal, e no desafio seguinte o rival escolhe de novo.
 - **Faustão e Influencer** continuam como antes: o líder valida quando a missão acabar.
 
 ## Expansão de Natal (temporária)
